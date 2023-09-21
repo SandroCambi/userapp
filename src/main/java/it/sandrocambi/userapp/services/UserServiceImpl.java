@@ -7,6 +7,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import it.sandrocambi.userapp.domain.User;
 import it.sandrocambi.userapp.entities.UserEntity;
@@ -14,6 +15,7 @@ import it.sandrocambi.userapp.exceptions.EmptyRequestException;
 import it.sandrocambi.userapp.exceptions.NoDataFoundException;
 import it.sandrocambi.userapp.exceptions.UserNotFoundException;
 import it.sandrocambi.userapp.repositories.UserRepository;
+import it.sandrocambi.userapp.utility.CSVManager;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -116,6 +118,19 @@ public class UserServiceImpl implements UserService {
 			LOG.error("No user found");
 			throw new NoDataFoundException();
 		}
+	}
+	
+	@Override
+	public void bulkInsertFromCSVFile(MultipartFile file) {
+		LOG.info(String.format("Processing CSV File: %s", file.getOriginalFilename()));
+		List<User> users = CSVManager.csvToUsers(file);
+
+		LOG.info(String.format("Looping through User list to produce Entities - %s", file.getOriginalFilename()));
+		List<UserEntity> userEntities = users.stream().map(user -> buildEntityFromBean(user)).collect(Collectors.toList());
+
+		LOG.info(String.format("Saving all Entities: %s", file.getOriginalFilename()));
+		userRepository.saveAll(userEntities);
+
 	}
 	
 	// Metodi Utilita

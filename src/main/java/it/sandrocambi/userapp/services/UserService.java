@@ -2,6 +2,8 @@ package it.sandrocambi.userapp.services;
 
 import java.util.List;
 
+import org.springframework.web.multipart.MultipartFile;
+
 import it.sandrocambi.userapp.domain.User;
 
 public interface UserService {
@@ -22,5 +24,8 @@ public interface UserService {
 	
 	// SELECT-NomeCognome
 	public List<User> findUsersByNameOrSurname(String nome, String cognome);
+	
+	// INSERT-Bulk_CSV
+	public void bulkInsertFromCSVFile(MultipartFile file);
 
 }
