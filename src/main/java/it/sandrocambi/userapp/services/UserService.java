@@ -2,7 +2,6 @@ package it.sandrocambi.userapp.services;
 
 import java.util.List;
 
-import it.sandrocambi.userapp.domain.Result;
 import it.sandrocambi.userapp.domain.User;
 
 public interface UserService {
@@ -13,15 +12,15 @@ public interface UserService {
 	public List<User> findAllUsers();
 	
 	// INSERT
-	public Result addUser(User user);
+	public void addUser(User user);
 	
 	// UPDATE
-	public Result updateUser(User user);
+	public void updateUser(User user);
 	
 	// DELETE
-	public Result cancelUser(long id);
+	public void cancelUser(long userId);
 	
-	// SELECT-Nome
-	public List<User> findUserByName(String nome, String cognome);
+	// SELECT-NomeCognome
+	public List<User> findUsersByNameOrSurname(String nome, String cognome);
 
 }

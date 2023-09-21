@@ -1,0 +1,297 @@
+{
+	"info": {
+		"_postman_id": "485aad01-03db-4a1f-aabb-a058fa6bb2dc",
+		"name": "Demo_Florence",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "29852458"
+	},
+	"item": [
+		{
+			"name": "Status",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/anagrafica/status",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"anagrafica",
+						"status"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "FindUserById",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/anagrafica/user/42",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"anagrafica",
+						"user",
+						"42"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "FindAllUsers",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/anagrafica/users",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"anagrafica",
+						"users"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "FindUsersByNameOrSurname_Both",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/anagrafica/users/search?name=Sandro&surname=Cambi",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"anagrafica",
+						"users",
+						"search"
+					],
+					"query": [
+						{
+							"key": "name",
+							"value": "Sandro"
+						},
+						{
+							"key": "surname",
+							"value": "Cambi"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "FindUsersByNameOrSurname_Name",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/anagrafica/users/search?name=Federico",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"anagrafica",
+						"users",
+						"search"
+					],
+					"query": [
+						{
+							"key": "name",
+							"value": "Federico"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "FindUsersByNameOrSurname_Surname",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/anagrafica/users/search?surname=Cambi",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"anagrafica",
+						"users",
+						"search"
+					],
+					"query": [
+						{
+							"key": "surname",
+							"value": "Cambi"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "FindAllUsers_NoData",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/anagrafica/users",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"anagrafica",
+						"users"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "FindUserById_NoData",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/anagrafica/user/15",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"anagrafica",
+						"user",
+						"15"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "AddUser",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"userId\": 95,\n    \"nome\": \"LUIGI\",\n    \"cognome\": \"MASSA\",\n    \"email\": \"luigi.massa@alice.it\",\n    \"indirizzo\": \"Corso Giuseppe Mazzini 14 Cagliari\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/anagrafica/addUser",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"anagrafica",
+						"addUser"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "UpdateUser",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"userId\": 89,\n    \"nome\": \"MASSIMO\",\n    \"cognome\": \"VOLUME\",\n    \"email\": \"vollmax83@gmail.com\",\n    \"indirizzo\": \"Via delle Regioni 18 Certaldo\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/anagrafica/updateUser",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"anagrafica",
+						"updateUser"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "DeleteUser",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/anagrafica/deleteUser/43",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"anagrafica",
+						"deleteUser",
+						"43"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "DeleteUser_NoData",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/anagrafica/deleteUser/79",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"anagrafica",
+						"deleteUser",
+						"79"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
