@@ -48,6 +48,36 @@
 			"response": []
 		},
 		{
+			"name": "Upload",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": "/Users/sandrocambi/TEMP/userlist.csv"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:8080/anagrafica/upload",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"anagrafica",
+						"upload"
+					]
+				}
+			},
+			"response": []
+		},
+		{
 			"name": "FindAllUsers",
 			"request": {
 				"method": "GET",
@@ -200,7 +230,7 @@
 				"header": [],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"userId\": 95,\n    \"nome\": \"LUIGI\",\n    \"cognome\": \"MASSA\",\n    \"email\": \"luigi.massa@alice.it\",\n    \"indirizzo\": \"Corso Giuseppe Mazzini 14 Cagliari\"\n}",
+					"raw": "{\n    \"userId\": 116,\n    \"nome\": \"ELENA\",\n    \"cognome\": \"ROMANELLI\",\n    \"email\": \"elena.romanelli@tcm.it\",\n    \"indirizzo\": \"Via Luigi Einaudi 28 Colle Valdelsa\"\n}",
 					"options": {
 						"raw": {
 							"language": "json"
@@ -257,7 +287,7 @@
 				"method": "DELETE",
 				"header": [],
 				"url": {
-					"raw": "http://localhost:8080/anagrafica/deleteUser/43",
+					"raw": "http://localhost:8080/anagrafica/deleteUser/115",
 					"protocol": "http",
 					"host": [
 						"localhost"
@@ -266,7 +296,7 @@
 					"path": [
 						"anagrafica",
 						"deleteUser",
-						"43"
+						"115"
 					]
 				}
 			},
@@ -292,6 +322,41 @@
 				}
 			},
 			"response": []
+		}
+	],
+	"auth": {
+		"type": "basic",
+		"basic": [
+			{
+				"key": "password",
+				"value": "demo123",
+				"type": "string"
+			},
+			{
+				"key": "username",
+				"value": "demo",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
 		}
 	]
 }

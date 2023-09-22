@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.jdbc.datasource.DriverManagerDataSource;
 
 @Configuration
-public class UserAppConfiguration {
+public class UserappConfiguration {
 	@Bean
 	public DataSource dataSource() {
 		
