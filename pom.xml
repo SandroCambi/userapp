@@ -11,7 +11,7 @@
 	</parent>
 	<groupId>it.sandrocambi</groupId>
 	<artifactId>userapp</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>1.0.0</version>
 	<name>userapp</name>
 	<description>FCG Tech Interview</description>
 	<properties>
